@@ -1,50 +1,30 @@
-# ⚒ Crafter — Инвентарь с крафтом предметов
+# Crafter — Инвентарь с крафтом предметов
 
 [![Laravel](https://img.shields.io/badge/Laravel-13.x-FF2D20?style=flat-square&logo=laravel)](https://laravel.com)
 [![PHP](https://img.shields.io/badge/PHP-8.3+-777BB4?style=flat-square&logo=php)](https://www.php.net)
-[![Tests](https://img.shields.io/badge/tests-7%20passing-brightgreen?style=flat-square)](tests/Feature/CraftTest.php)
-[![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
 Лабораторная работа №5. Laravel-приложение для учёта инвентаря игрока с возможностью создания предметов по рецептам. Крафт списывает ресурсы и добавляет результат в одной транзакции.
 
----
+## Возможности
 
-## 📸 Скриншоты
-
-| Список рецептов | Карточка рецепта | Форма создания |
-|---|---|---|
-| ![Список рецептов](docs/screenshots/01-recipes-index.png) | ![Карточка](docs/screenshots/02-recipe-show.png) | ![Форма](docs/screenshots/03-recipe-create.png) |
-
-| Инвентарь | Успешный крафт | Ошибка нехватки ресурсов |
-|---|---|---|
-| ![Инвентарь](docs/screenshots/04-inventory.png) | ![Крафт](docs/screenshots/05-craft-success.png) | ![Ошибка](docs/screenshots/06-craft-error.png) |
-
-> Скриншоты положить в папку `docs/screenshots/` перед публикацией.
+- Полный CRUD рецептов (создание, просмотр, редактирование, удаление)
+- Крафт предметов с атомарным списанием ресурсов
+- Валидация с замыканиями и `Rule::exists()->where()`
+- Транзакции с `lockForUpdate` для защиты от гонок
+- Идемпотентные сидеры (повторный запуск не плодит дубли)
+- Фабрики с состояниями и `afterCreating`
 
 ---
 
-## ✨ Возможности
-
-- 📋 Полный CRUD рецептов (создание, просмотр, редактирование, удаление)
-- ⚙️ Крафт предметов с атомарным списанием ресурсов
-- 🧪 Валидация с замыканиями и `Rule::exists()->where()`
-- 🔄 Транзакции с `lockForUpdate` для защиты от гонок
-- 🌱 Идемпотентные сидеры (повторный запуск не плодит дубли)
-- 🧰 Фабрики с состояниями и `afterCreating`
-- ✅ 7 Feature-тестов, покрывающих все бизнес-правила
-
----
-
-## 🛠 Требования
+## Требования
 
 - PHP ≥ 8.3
 - Composer
 - MySQL 8 (OSPanel 6) или любая другая СУБД
-- Node.js (опционально, для сборки ассетов)
 
 ---
 
-## 🚀 Установка
+## Установка
 
 ```bash
 # 1. Клонируем репозиторий
