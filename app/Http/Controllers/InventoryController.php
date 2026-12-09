@@ -14,7 +14,7 @@ class InventoryController extends Controller
 
         $inventories = Inventory::with('item')->where('player_id', $player->id)->get()->sortBy(fn ($row) => $row->item->type . '-' . $row->item->name)->values();
 
-        $logs = CraftLog::with('recipe.resultItems')->where('player_id', $player->id)->orderByDesc('created_at')->limit(20)->get();
+        $logs = CraftLog::with('recipe.resultItem')->where('player_id', $player->id)->orderByDesc('created_at')->limit(20)->get();
 
         return view('inventory.index', compact('player', 'inventories', 'logs'));
     }

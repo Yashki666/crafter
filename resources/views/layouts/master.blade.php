@@ -7,57 +7,62 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', 'Крафтер')</title>
-    <style>
-        body{font-family:system-ui,sans-serif;margin:0;background:#f6f7f9;color:#1f2933}
-        header{background:#1f2933;color:#fff;padding:12px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-        header a{color:#9fd3ff;text-decoration:none;margin-right:12px}
-        main{max-width:1040px;margin:24px auto;padding:0 16px}
-        table{width:100%;border-collapse:collapse;background:#fff;margin-bottom:20px}
-        th,td{border:1px solid #dfe3e8;padding:8px;text-align:left;font-size:14px}
-        .btn{display:inline-block;padding:6px 12px;border:1px solid #cbd2d9;border-radius:6px;background:#fff;cursor:pointer;font-size:14px;text-decoration:none;color:#1f2933}
-        .btn-primary{background:#2563eb;color:#fff;border-color:#2563eb}
-        .btn-danger{background:#dc2626;color:#fff;border-color:#dc2626}
-        .alert{padding:12px;border-radius:6px;margin-bottom:16px}
-        .ok{background:#dcfce7;border:1px solid #86efac}
-        .err{background:#fee2e2;border:1px solid #fca5a5}
-        .bad{color:#b91c1c;font-weight:600}
-        .good{color:#15803d}
-        input,select{padding:6px;border:1px solid #cbd2d9;border-radius:6px}
-        .row{margin-bottom:14px}
-        form.inline{display:inline}
-    </style>
+    <title>@yield('title', 'Crafter')</title>
+    <link rel="stylesheet" href="{{ asset('css/bootstrap-grid.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/bootstrap-reboot.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/bootstrap-utilities.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/bootstrap.min.css') }}">
 </head>
-<body>
-<header>
-    <strong>⚒ Крафтер</strong>
-    <nav>
-        <a href="{{ route('recipes.index') }}">Рецепты</a>
-        <a href="{{ route('recipes.create') }}">Новый рецепт</a>
-        <a href="{{ route('inventory.index') }}">Инвентарь</a>
-    </nav>
-    @if ($players->isNotEmpty())
-        <form method="POST" action="{{ route('player.switch') }}" style="margin-left:auto">
-            @csrf
-            <label>Игрок:
-                <select name="player_id" onchange="this.form.submit()">
-                    @foreach ($players as $p)
-                        <option value="{{ $p->id }}" @selected($p->id == $currentPlayerId)>{{ $p->name }}</option>
-                    @endforeach
-                </select>
-            </label>
-        </form>
-    @endif
-</header>
+<body class="bg-light">
 
-<main>
+<nav class="navbar navbar-expand-lg mb-4">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="{{ route('recipes.index') }}">Крафтер</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('recipes.index', 'recipes.show') ? 'active' : '' }}"
+                       href="{{ route('recipes.index') }}">Рецепты</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('recipes.create') ? 'active' : '' }}"
+                       href="{{ route('recipes.create') }}">Новый рецепт</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('inventory.index') ? 'active' : '' }}"
+                       href="{{ route('inventory.index') }}">Инвентарь</a>
+                </li>
+            </ul>
+
+            @if (Route::has('player.switch') && $players->isNotEmpty())
+                <form method="POST" action="{{ route('player.switch') }}" class="d-flex align-items-center gap-2">
+                    @csrf
+                    <label for="player_id" class="text-white-50 small mb-0 text-nowrap">Игрок</label>
+                    <select name="player_id" id="player_id" class="form-select form-select-sm"
+                            onchange="this.form.submit()">
+                        @foreach ($players as $p)
+                            <option value="{{ $p->id }}" @selected($p->id == $currentPlayerId)>{{ $p->name }}</option>
+                        @endforeach
+                    </select>
+                </form>
+            @endif
+        </div>
+    </div>
+</nav>
+
+<main class="container pb-5">
     @if (session('success'))
-        <div class="alert ok">{{ session('success') }}</div>
+        <div class="alert alert-success">{{ session('success') }}</div>
     @endif
 
     @if ($errors->any())
-        <div class="alert err">
-            <ul style="margin:0">
+        <div class="alert alert-danger">
+            <ul class="mb-0">
                 @foreach ($errors->all() as $error)
                     <li>{{ $error }}</li>
                 @endforeach
@@ -67,5 +72,8 @@
 
     @yield('content')
 </main>
+
+<script src="{{ asset('js/bootstrap.bundle.min.js') }}"></script>
+<script src="{{ asset('js/bootstrap.min.js') }}"></script>
 </body>
 </html>
